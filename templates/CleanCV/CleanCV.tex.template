@@ -191,7 +191,6 @@
     {% endfor %}
 \end{itemize}
 {% endif %}
-}
 \vspace{0.2cm}
 {% endfor %}
 \vspace{1cm}
