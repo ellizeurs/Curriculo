@@ -3,7 +3,13 @@
 % ---------------- Codificação e idioma ----------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+{% if language == "pt" %}
 \usepackage[brazilian]{babel}
+{% elif language == "es" %}
+\usepackage[spanish]{babel}
+{% elif language == "en" %}
+\usepackage[english]{babel}
+{% endif %}
 
 % ---------------- Layout e colunas ----------------
 \usepackage{geometry}
@@ -48,8 +54,8 @@
 % ---------------- Hiperlinks ----------------
 \usepackage{hyperref}
 \hypersetup{
-    pdftitle={{firstName}} - CV - Português,
-    pdfauthor={{personalInformation.name}},
+    pdftitle={ {{firstName | latex}} - CV - {{translationName | latex}} },
+    pdfauthor={ {{personalInformation.name | latex}} },
     pdfsubject={CV}
 }
 

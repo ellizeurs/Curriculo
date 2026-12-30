@@ -1,7 +1,13 @@
 \documentclass[a4paper,11pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+{% if language == "pt" %}
 \usepackage[brazilian]{babel}
+{% elif language == "es" %}
+\usepackage[spanish]{babel}
+{% elif language == "en" %}
+\usepackage[english]{babel}
+{% endif %}
 \usepackage[hidelinks]{hyperref}
 \usepackage{geometry}
 \geometry{margin=1.5cm}
@@ -15,9 +21,9 @@
 
 % Configurações do hyperref
 \hypersetup{
-	pdftitle={{firstName}} - CV - Português,
-	pdfauthor={{personalInformation.name}},
-	pdfsubject={CV}
+    pdftitle={ {{firstName | latex}} - CV - {{translationName | latex}} },
+    pdfauthor={ {{personalInformation.name | latex}} },
+    pdfsubject={CV}
 }
 
 % Definição de comandos para facilitar estilo
