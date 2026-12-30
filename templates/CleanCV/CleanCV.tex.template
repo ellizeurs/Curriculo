@@ -3,7 +3,7 @@
 % ---------------- Codificação e idioma ----------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[brazil]{babel}
+\usepackage[brazilian]{babel}
 
 % ---------------- Layout e colunas ----------------
 \usepackage{geometry}
