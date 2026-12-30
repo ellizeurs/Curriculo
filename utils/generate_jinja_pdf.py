@@ -4,7 +4,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 import re   
 
-DEBUG = True
+DEBUG = False
 
 def clean_text_for_latex(value):
     """
