@@ -153,15 +153,20 @@
 { {{e.position}}} \\
 \vspace{0.1cm}
 {\scshape \small {{e.startDate}} -- {{e.endDate if e.endDate else ""}}} \\
+{% if e.additionalInfo %}
 \begin{itemize}[leftmargin=1.5cm]
     {% for i in e.additionalInfo %}
-    \item {{i.title}} \begin{itemize}
-        {% for c in i.content %}
-        \item {{c}}
-        {% endfor %}
-    \end{itemize}
+    \item {{ i.title | latex }}
+        {% if i.content %}
+        \begin{itemize}
+            {% for c in i.content %}
+            \item {{ c | latex }}
+            {% endfor %}
+        \end{itemize}
+        {% endif %}
     {% endfor %}
 \end{itemize}
+{% endif %}
 \vspace{0.2cm}
 {% endfor %}
 \vspace{1cm}
@@ -172,15 +177,20 @@
 { {{e.location}}} \\
 \vspace{0.1cm}
 {\scshape \small {{e.startDate}} -- {{e.endDate if e.endDate else ""}}} \\
+{% if e.additionalInfo %}
 \begin{itemize}[leftmargin=1.5cm]
     {% for i in e.additionalInfo %}
-    \item {{i.title}} \begin{itemize}
-        {% for c in i.content %}
-        \item {{c}}
-        {% endfor %}
-    \end{itemize}
+    \item {{ i.title | latex }}
+        {% if i.content %}
+        \begin{itemize}
+            {% for c in i.content %}
+            \item {{ c | latex }}
+            {% endfor %}
+        \end{itemize}
+        {% endif %}
     {% endfor %}
 \end{itemize}
+{% endif %}
 }
 \vspace{0.2cm}
 {% endfor %}
