@@ -211,12 +211,7 @@ def generate_jinja_pdf(
             debug
         )
 
-        extensoes_auxiliares = [".aux", ".out"]
-
-        if not debug:
-            extensoes_auxiliares.extend(
-                [".tex", ".log"]
-            )
+        extensoes_auxiliares = [".aux", ".out", ".tex", ".log"]
 
         for ext in extensoes_auxiliares:
             arq = output_dir / f"{output_name}{ext}"
@@ -235,12 +230,7 @@ def generate_jinja_pdf(
             f"({pdf_final}): código de saída {codigo}"
         )
 
-    extensoes_auxiliares = [".aux", ".out"]
-
-    if not debug:
-        extensoes_auxiliares.extend(
-            [".tex", ".log"]
-        )
+    extensoes_auxiliares = [".aux", ".out", ".tex", ".log"]
 
     for ext in extensoes_auxiliares:
         arq = output_dir / f"{output_name}{ext}"
