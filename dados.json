@@ -3,7 +3,7 @@
     "personalInformation": {
         "name": "Mayara Sena",
         "occupation": "Nutricionista | CRN4: 23100287",
-        "location": "Rio de Janeiro, RJ",
+        "location": "Copacabana, Rio de Janeiro - RJ",
         "email": "contato@mayarasena.com.br", 
         "birthDate": "25/02/1998",
         "phone": "+55 (21) 992507680",
@@ -71,7 +71,7 @@
                 "location": "Minas Gerais",
                 "additionalInfo": [
                     {
-                        "title": "Funções:", "content": ["Assistência Nutricional, Planejamento de Cardápios e Controle de Qualidade."]
+                        "title": "Funções:", "content": ["Assistência Nutricional, Planejamento de Cardápios e Controle de Qualidade.", "Treinamento para colaboradores."]
                     }
                 ]
             },
@@ -150,6 +150,7 @@
                 "title": "Mestre em Nutrição Humana",
                 "degree": "Mestrado",
                 "startDate": "2024",
+                 "endDate": "2026",
                 "location": "Rio de Janeiro, RJ"
             },
             {
