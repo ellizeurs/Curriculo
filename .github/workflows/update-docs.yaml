@@ -39,6 +39,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Instalar idiomas do LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            texlive-lang-portuguese \
+            texlive-lang-english \
+            texlive-lang-spanish
+
       # 5. Rodar main.py
       - name: Gerar PDFs e atualizar README
         run: python main.py
