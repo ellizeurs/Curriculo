@@ -2,8 +2,36 @@
 import subprocess
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
+import re   
 
 DEBUG = True
+
+def clean_text_for_latex(value):
+    """
+    Remove caracteres invisíveis e caracteres de controle
+    que podem causar erros na compilação LaTeX.
+    """
+    if isinstance(value, str):
+        # Remove Zero Width Space, Zero Width Joiner,
+        # Zero Width Non-Joiner e BOM.
+        value = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", value)
+
+        # Remove caracteres de controle invisíveis,
+        # preservando tabulações e quebras de linha.
+        value = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", value)
+
+        return value
+
+    if isinstance(value, dict):
+        return {
+            key: clean_text_for_latex(item)
+            for key, item in value.items()
+        }
+
+    if isinstance(value, list):
+        return [clean_text_for_latex(item) for item in value]
+
+    return value
 
 
 def latex_escape(value):
@@ -116,6 +144,11 @@ def generate_jinja_pdf(
     env.filters["latex"] = latex_escape
 
     template = env.get_template(template_file.name)
+
+    template = env.get_template(template_file.name)
+
+    # Remove caracteres invisíveis do conteúdo antes de gerar o LaTeX.
+    variables = clean_text_for_latex(variables)
 
     conteudo_renderizado = template.render(variables)
 
