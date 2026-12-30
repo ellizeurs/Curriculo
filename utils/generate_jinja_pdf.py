@@ -1,14 +1,13 @@
+
 import subprocess
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 import os
 
-DEVNULL = open(os.devnull, 'wb')
-
 def generate_jinja_pdf(template_path: str, variables: dict, output_name: str):
     template_file = Path(template_path)
 
-    # Pasta de saída sempre ./PDFs relativa ao script
+    # Pasta de saída relativa ao script
     output_dir = (Path(__file__).parent / "../PDFs").resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -23,34 +22,75 @@ def generate_jinja_pdf(template_path: str, variables: dict, output_name: str):
 
     template = env.get_template(template_file.name)
 
-    # Renderiza o conteúdo do LaTeX com as variáveis
+    # Renderiza o conteúdo LaTeX
     conteudo_renderizado = template.render(variables)
 
-    # Salva o arquivo gerado na pasta PDFs
+    # Salva o arquivo .tex
     tex_final = output_dir / f"{output_name}.tex"
     tex_final.write_text(conteudo_renderizado, encoding="utf-8")
 
-    # Compila para PDF dentro da pasta PDFs (três vezes para garantir referências)
-    for i in range(3):
+    pdf_final = output_dir / f"{output_name}.pdf"
+    log_final = output_dir / f"{output_name}.log"
+
+    compilacao_sucesso = False
+    ultimo_erro = ""
+
+    # Compila até três vezes
+    for tentativa in range(1, 4):
+        print(f"\nCompilando {output_name} (tentativa {tentativa}/3)...")
+
         latex_status = subprocess.run(
-                ["pdflatex", "-interaction=nonstopmode", tex_final.name],
-                cwd=output_dir,
-                text=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-        if latex_status.returncode == 0:
+            [
+                "pdflatex",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-halt-on-error",
+                tex_final.name
+            ],
+            cwd=output_dir,
+            text=True,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace"
+        )
+
+        if latex_status.returncode == 0 and pdf_final.exists():
+            compilacao_sucesso = True
+            print(f"PDF gerado com sucesso: {pdf_final}")
             break
-        else:
-            arq = output_dir / f"{output_name}.pdf"
-            if not arq.exists():
-                print(f"Erro na compilação do PDF ({arq}): Código de saída {latex_status.returncode}")
-            
 
-    # Remove arquivos auxiliares sempre, mesmo em caso de erro
-    for ext in [".aux", ".log", ".out", ".tex"]:
-        arq = output_dir / f"{output_name}{ext}"
-        if arq.exists():
-            arq.unlink()
+        ultimo_erro = (
+            f"\nCódigo de saída: {latex_status.returncode}\n"
+            f"\nSTDOUT:\n{latex_status.stdout}\n"
+            f"\nSTDERR:\n{latex_status.stderr}\n"
+        )
 
-    print(f"PDF gerado: {output_dir / f'{output_name}.pdf'}")
+        # Captura o log detalhado do LaTeX
+        if log_final.exists():
+            ultimo_erro += "\n===== LOG DO LATEX =====\n"
+            ultimo_erro += log_final.read_text(
+                encoding="utf-8",
+                errors="replace"
+            )
+
+        print(f"\nERRO NA COMPILAÇÃO: {output_name}")
+        print(ultimo_erro)
+
+    # Limpa arquivos auxiliares somente após sucesso
+    if compilacao_sucesso:
+        for ext in [".aux", ".log", ".out", ".tex"]:
+            arq = output_dir / f"{output_name}{ext}"
+            if arq.exists():
+                arq.unlink()
+
+        return True
+
+    # Preserva .tex e .log para facilitar a depuração
+    print(f"\nFALHA DEFINITIVA: {output_name}")
+    print(f"Arquivo TEX preservado: {tex_final}")
+    print(f"Arquivo LOG preservado: {log_final}")
+
+    raise RuntimeError(
+        f"Falha ao gerar PDF '{output_name}' após 3 tentativas.\n"
+        f"{ultimo_erro}"
+    )
